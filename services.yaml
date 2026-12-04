@@ -1,0 +1,47 @@
+executor:
+  base_url: http://127.0.0.1:8090
+  timeout_seconds: 3
+  max_attempts: 3
+  backoff_seconds: 0.5
+  # api_token: set via GATE_API_TOKEN env var instead of committing a secret
+
+services:
+  checkout:
+    window_seconds: 3600
+    bucket_seconds: 300
+    target: 0.999
+    warning_at: 0.25        # remaining budget ratio -> warning
+    freeze_at: 0.0          # remaining budget ratio -> exhausted/frozen
+    min_events: 200
+    settle_seconds: 900     # late-arrival grace used by the wait policy
+    freeze_seconds: 3600    # hard cap on how long wait may hold
+    gap_policy: freeze      # default: freeze | wait | optimistic
+    emergency_window_seconds: 900
+    emergency_target: 1.0
+    late_reports_max_age_seconds: 86400
+
+  search:
+    window_seconds: 3600
+    bucket_seconds: 300
+    target: 0.998
+    warning_at: 0.30
+    freeze_at: 0.0
+    min_events: 200
+    settle_seconds: 600
+    freeze_seconds: 1800
+    gap_policy: wait
+    emergency_window_seconds: 600
+    emergency_target: 1.0
+
+  ledger:
+    window_seconds: 21600
+    bucket_seconds: 600
+    target: 0.9995
+    warning_at: 0.20
+    freeze_at: 0.0
+    min_events: 100
+    settle_seconds: 1200
+    freeze_seconds: 3600
+    gap_policy: freeze
+    emergency_window_seconds: 1200
+    emergency_target: 1.0
